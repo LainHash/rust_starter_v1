@@ -1,31 +1,27 @@
+use std::io::{self, Write};
+
 fn main() {
-    println!("Hello, world!");
-    my_profile("Ha", 21, true);
+    let secret: u32 = rand::random_range(1..=100);
 
-    let number_a: i32 = 11;
-    let number_b: i32 = 2;
-    println!("{} + {} = {}", number_a, number_b, add(number_a, number_b));
-    println!(
-        "{} * {} = {}",
-        number_a,
-        number_b,
-        multiply(number_a, number_b)
-    );
-}
+    loop {
+        print!("Đoán số (1-100): ");
+        io::stdout().flush().unwrap();
 
-fn my_profile(name: &str, age: i32, gender: bool) {
-    println!(
-        "Hi, I am {}, I am {} years old, my gender is {}.",
-        name,
-        age,
-        if gender { "Male" } else { "Female" }
-    )
-}
+        let mut input = String::new();
+        io::stdin().read_line(&mut input).unwrap();
 
-fn add(number_a: i32, number_b: i32) -> i32 {
-    return number_a + number_b;
-}
+        let Ok(guess) = input.trim().parse::<u32>() else {
+            println!("Hãy nhập một số!");
+            continue;
+        };
 
-fn multiply(number_a: i32, number_b: i32) -> i32 {
-    return number_a * number_b;
+        match guess.cmp(&secret) {
+            std::cmp::Ordering::Less => println!("Lớn hơn nữa"),
+            std::cmp::Ordering::Greater => println!("Nhỏ hơn nữa"),
+            std::cmp::Ordering::Equal => {
+                println!("Chính xác!");
+                break;
+            }
+        }
+    }
 }
